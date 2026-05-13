@@ -1,88 +1,67 @@
-# Task 2: Credit Risk Prediction — Loan Default
+# Task 1: Exploring and Visualizing the Iris Dataset
 
 > **Internship:** Data Science & Analytics — DevelopersHub Corporation  
-> **Tools:** Python, Pandas, Matplotlib, Seaborn, Scikit-learn, Google Colab
+> **Tools:** Python, Pandas, Matplotlib, Seaborn, Google Colab
 
 ---
 
 ## Task Objective
 
-Financial institutions face significant losses when loan applicants fail to repay their loans. The objective of this task is to build a **binary classification model** that predicts whether a loan applicant is likely to **default** (not repay) based on their personal and financial information.
+The goal of this task is to understand how to **load, inspect, and visualize** a real-world dataset using core Python data science libraries. No machine learning model is built — the focus is entirely on **data exploration and visualization skills**.
 
-This helps banks make faster, data-driven loan approval decisions and reduce the risk of financial loss.
+The dataset used is the famous **Iris Dataset**, which contains measurements of 150 iris flowers across 3 species:
+- *Iris setosa*
+- *Iris versicolor*
+- *Iris virginica*
 
-**Target Variable:** `Loan_Status` — Y (Approved / No Default Risk) or N (Rejected / Default Risk)
+Each flower has 4 measured features: sepal length, sepal width, petal length, and petal width (all in cm).
 
 ---
 
 ## Approach
 
-### 1. Data Loading
-- Loaded the Loan Prediction Dataset from a public CSV mirror (auto-downloads in the notebook)
-- Manual upload option also provided for Google Colab users via Kaggle download
+### 1. Data Loading & Inspection
+- Loaded the dataset directly from `seaborn` — no external download required
+- Inspected the dataset structure using `.shape`, `.columns`, and `.head()`
+- Checked for missing values and reviewed the statistical summary using `.describe()`
+- Confirmed a balanced dataset — 50 samples per species
 
-### 2. Data Cleaning & Handling Missing Values
-- Identified all columns with missing values and visualized them using a bar chart
-- **Categorical columns** (Gender, Married, Dependents, Self_Employed, Credit_History, Loan_Amount_Term): filled missing values with the **mode** (most frequent value)
-- **Numerical column** (LoanAmount): filled missing values with the **median** to avoid distortion from outliers
-- Confirmed zero missing values after cleaning
+### 2. Visualizations Created
 
-### 3. Exploratory Data Analysis (EDA)
-Visualizations created to understand the data:
-
-| Chart | Insight Sought |
-|-------|---------------|
-| Bar chart — Loan Status distribution | Class balance check |
-| Histogram — Loan Amount | Distribution shape and skewness |
-| Count plot — Education vs Loan Status | Does education affect approval? |
-| Box plot — Income vs Loan Status | Income differences between approved/rejected |
-| Scatter plot — Income vs Loan Amount | Relationship between income and requested amount |
-| Count plot — Credit History vs Loan Status | Impact of credit history on approval |
-
-### 4. Feature Encoding
-- Dropped the `Loan_ID` column (identifier, not a feature)
-- Applied **Label Encoding** to all remaining categorical columns to convert them to numeric format
-
-### 5. Model Training
-- Split data: **80% training / 20% testing** with stratified sampling to preserve class balance
-- Trained two models:
-  - **Logistic Regression** (max_iter=1000)
-  - **Decision Tree Classifier** (max_depth=5)
-
-### 6. Model Evaluation
-- Evaluated both models using:
-  - Accuracy Score
-  - Confusion Matrix
-  - Classification Report (Precision, Recall, F1-score)
-- Plotted side-by-side confusion matrices and accuracy comparison bar chart
+| Visualization | Purpose |
+|---------------|---------|
+| Scatter Plot (Sepal) | Analyze relationship between sepal length and sepal width by species |
+| Scatter Plot (Petal) | Analyze relationship between petal length and petal width by species |
+| Pair Plot | View all feature combinations together across species |
+| Histograms (4 features) | Examine the distribution of each individual feature |
+| Histograms by Species | Compare distributions of each feature across the 3 species |
+| Box Plots by Species | Detect outliers and compare spread of values per feature |
+| Correlation Heatmap | Quantify linear relationships between all numeric features |
 
 ---
 
 ## Results & Insights
 
-### Model Performance
+### Species Separability
+- **Iris setosa** is completely separable from the other two species based on petal measurements alone — visible as a distinct cluster in all scatter plots.
+- **Versicolor and Virginica** overlap slightly, making them harder to distinguish.
 
-| Model | Accuracy |
-|-------|----------|
-| Logistic Regression | ~80–82% |
-| Decision Tree | ~76–80% |
+### Most Useful Features
+- **Petal length and petal width** are the most discriminative features for identifying species. They show clear separation between groups.
+- Sepal measurements, especially sepal width, show significant overlap across species and are less useful for classification.
 
-Logistic Regression performed better and is preferred due to its stability and interpretability.
+### Correlations
+- Petal length and petal width have an extremely high correlation of **0.96** — meaning they carry nearly the same information.
+- Sepal length is also moderately correlated with both petal features (~0.87).
+- Sepal width is the least correlated feature with the others.
 
-### Key Findings
+### Distribution
+- Petal length and petal width show a **bimodal distribution** across the full dataset because setosa has much smaller petals than the other two species.
+- Sepal width is the only feature that appears roughly normally distributed.
 
-1. **Credit History is the most important factor** — applicants with good credit history (value = 1) have a dramatically higher loan approval rate. This single feature has the strongest influence on the outcome.
-
-2. **Income alone is not enough** — some high-income applicants still get rejected, primarily due to poor credit history or very high requested loan amounts relative to their income.
-
-3. **Education improves approval chances** — graduates have a higher approval rate than non-graduates, though credit history still dominates.
-
-4. **Loan Amount distribution is right-skewed** — most applicants request moderate loan amounts, but a few request very large amounts which can affect approval.
-
-5. **Missing Data Pattern** — Credit History had the most missing values (~8%). Since it is the most predictive feature, careful imputation was important.
-
-### Business Impact
-The model can automate initial loan screening, significantly reducing manual processing time. By flagging high-risk applicants early, banks can reduce default rates while approving creditworthy customers faster.
+### Outliers
+- Box plots revealed **minimal outliers** across most features.
+- Sepal width in *Iris setosa* contains a few outliers on the higher end.
 
 ---
 
@@ -90,9 +69,10 @@ The model can automate initial loan screening, significantly reducing manual pro
 
 | Property | Value |
 |----------|-------|
-| Source | Kaggle — Loan Prediction Problem Dataset |
-| Kaggle Link | https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset |
-| Rows | 614 |
-| Columns | 13 |
-| Target | `Loan_Status` (Y / N) |
-| Missing Values | Yes — handled via mode/median imputation |
+| Source | Built into `seaborn` library |
+| Load command | `sns.load_dataset('iris')` |
+| Rows | 150 |
+| Columns | 5 (4 features + 1 target) |
+| Missing Values | None |
+
+No download required — simply run the notebook in Google Colab.
